@@ -1,0 +1,11 @@
+# 게이트웨이(도메인 역할): 사용자는 항상 여기 8000번으로 들어와요
+name: gateway
+services:
+  nginx:
+    image: nginx:alpine
+    ports: ["8000:80"]
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks: [edge]
+networks:
+  edge: { external: true, name: smalltalk-edge }

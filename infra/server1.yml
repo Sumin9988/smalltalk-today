@@ -1,0 +1,27 @@
+# 서버 1호: 백엔드(api) + 데이터베이스(db) 한 세트
+name: server1
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: smalltalk
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-practice-only}
+      POSTGRES_DB: smalltalk
+    volumes:
+      - db-data:/var/lib/postgresql/data   # 데이터가 실제로 저장되는 곳 (이사할 때 옮길 짐!)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smalltalk"]
+      interval: 5s
+  api:
+    image: smalltalk-api:1.0   # 이삿짐 박스 (같은 박스를 서버 1호, 2호에 그대로 써요)
+    build: ../server
+    environment:
+      SERVER_NAME: server-1
+      DATABASE_URL: postgres://smalltalk:${DB_PASSWORD:-practice-only}@db:5432/smalltalk
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [default, edge]
+volumes:
+  db-data:
+networks:
+  edge: { external: true, name: smalltalk-edge }
