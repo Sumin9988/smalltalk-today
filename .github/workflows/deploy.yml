@@ -27,6 +27,9 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+        env:
+          # Amplitude 공개용 키: GitHub 저장소 Settings → Secrets and variables → Actions → Variables 에 등록해요
+          VITE_AMPLITUDE_API_KEY: ${{ vars.VITE_AMPLITUDE_API_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

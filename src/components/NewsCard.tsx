@@ -1,5 +1,6 @@
 // 뉴스 카드 한 장: 제목, 3줄 요약, "이렇게 말해보세요", 복사·저장 버튼
 import { useState } from 'react'
+import { track } from '@amplitude/unified'
 import type { NewsCard as Card } from '../data/types'
 import { categoryLabel } from '../data/news'
 import { SAVE_LIMIT, useStore } from '../lib/store'
@@ -64,6 +65,7 @@ export function NewsCard({ card }: { card: Card }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(talk)
+      track('Talk Copied')
       showToast('복사했어요!')
     } catch {
       showToast('복사에 실패했어요. 다시 시도해 주세요.', 'error')
